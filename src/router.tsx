@@ -29,8 +29,12 @@ function NotFoundView() {
 }
 
 export function getRouter() {
+  const rawBase = import.meta.env.BASE_URL || '/'
+  const basepath = rawBase === '/' ? '/' : rawBase.replace(/\/+$/, '')
+
   return createRouter({
     routeTree,
+    basepath,
     defaultPreload: 'intent',
     scrollRestoration: true,
     defaultNotFoundComponent: NotFoundView,
