@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.985 0.004 240);
+  --foreground: oklch(0.145 0.015 248);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0.015 248);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0.015 248);
+  --primary: oklch(0.57 0.19 237);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.945 0.009 240);
+  --secondary-foreground: oklch(0.19 0.02 248);
+  --muted: oklch(0.95 0.008 240);
+  --muted-foreground: oklch(0.45 0.02 245);
+  --accent: oklch(0.935 0.02 232);
+  --accent-foreground: oklch(0.2 0.03 245);
+  --destructive: oklch(0.58 0.22 25);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.89 0.012 240);
+  --input: oklch(0.89 0.012 240);
+  --ring: oklch(0.6 0.19 237);
+}
+
+.dark {
+  --background: oklch(0.125 0.012 252);
+  --foreground: oklch(0.965 0.006 240);
+  --card: oklch(0.16 0.015 252);
+  --card-foreground: oklch(0.965 0.006 240);
+  --popover: oklch(0.16 0.015 252);
+  --popover-foreground: oklch(0.965 0.006 240);
+  --primary: oklch(0.71 0.175 232);
+  --primary-foreground: oklch(0.12 0.025 248);
+  --secondary: oklch(0.22 0.018 250);
+  --secondary-foreground: oklch(0.94 0.008 240);
+  --muted: oklch(0.205 0.016 250);
+  --muted-foreground: oklch(0.69 0.018 245);
+  --accent: oklch(0.24 0.032 238);
+  --accent-foreground: oklch(0.95 0.01 232);
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.27 0.02 250);
+  --input: oklch(0.27 0.02 250);
+  --ring: oklch(0.71 0.175 232);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    min-height: 100vh;
+  }
+}
+
+.dxex-grid-bg {
+  background-image:
+    linear-gradient(to right, oklch(0.55 0.05 240 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.55 0.05 240 / 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.dark .dxex-grid-bg {
+  background-image:
+    linear-gradient(to right, oklch(0.71 0.175 232 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.71 0.175 232 / 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.dxex-hero-glow {
+  background:
+    radial-gradient(ellipse 60% 50% at 75% 25%, oklch(0.71 0.175 232 / 0.18), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 15% 10%, oklch(0.6 0.18 242 / 0.12), transparent 65%);
+}
+
+/* Rendered Markdown article styling */
+.prose-dxex {
+  color: var(--foreground);
+  line-height: 1.72;
+  font-size: 1rem;
+}
+
+.prose-dxex > :first-child {
+  margin-top: 0;
+}
+
+.prose-dxex h1,
+.prose-dxex h2,
+.prose-dxex h3,
+.prose-dxex h4 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  scroll-margin-top: 5rem;
+}
+
+.prose-dxex h2 {
+  font-size: 1.5rem;
+  margin-top: 2.25rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.prose-dxex h3 {
+  font-size: 1.2rem;
+  margin-top: 1.6rem;
+  margin-bottom: 0.65rem;
+  color: var(--primary);
+}
+
+.prose-dxex p {
+  margin-top: 0.9rem;
+  margin-bottom: 0.9rem;
+  color: color-mix(in oklch, var(--foreground) 92%, transparent);
+}
+
+.prose-dxex a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+
+.prose-dxex a:hover {
+  opacity: 0.85;
+}
+
+.prose-dxex ul,
+.prose-dxex ol {
+  margin-top: 0.75rem;
+  margin-bottom: 0.9rem;
+  padding-left: 1.5rem;
+}
+
+.prose-dxex ul {
+  list-style-type: disc;
+}
+
+.prose-dxex ol {
+  list-style-type: decimal;
+}
+
+.prose-dxex li {
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.prose-dxex code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  padding: 0.12rem 0.38rem;
+}
+
+.prose-dxex pre {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  background: oklch(0.115 0.012 252);
+  color: oklch(0.93 0.01 240);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1rem 1.2rem;
+  overflow-x: auto;
+  margin: 1.2rem 0;
+}
+
+.prose-dxex pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+.prose-dxex blockquote {
+  border-left: 3px solid var(--primary);
+  background: var(--muted);
+  padding: 0.75rem 1rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  margin: 1.2rem 0;
+  color: var(--muted-foreground);
+}
+
+.prose-dxex hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+.prose-dxex table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.925rem;
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
+  overflow: hidden;
+}
+
+.prose-dxex th,
+.prose-dxex td {
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.prose-dxex th {
+  background: var(--muted);
+  font-weight: 600;
+}
+
+.prose-dxex tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose-dxex img {
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  margin: 1.2rem 0;
+}

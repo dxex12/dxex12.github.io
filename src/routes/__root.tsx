@@ -1,0 +1,60 @@
+import {
+  createRootRoute,
+  HeadContent,
+  Outlet,
+  Scripts,
+} from '@tanstack/react-router'
+import { SiteFooter } from '@/components/site-footer'
+import { SiteHeader } from '@/components/site-header'
+import { siteConfig } from '@/config/site'
+import appCss from '@/styles/app.css?url'
+
+const themeInitScript = `
+(function () {
+  try {
+    var stored = window.localStorage.getItem('dxex-theme');
+    if (stored === 'light') {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {
+    document.documentElement.classList.add('dark');
+  }
+})();
+`
+
+export const Route = createRootRoute({
+  head: () => ({
+    meta: [
+      { charSet: 'utf-8' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      { title: siteConfig.fullName },
+      { name: 'description', content: siteConfig.description },
+      { property: 'og:title', content: siteConfig.fullName },
+      { property: 'og:description', content: siteConfig.description },
+      { property: 'og:type', content: 'website' },
+    ],
+    links: [{ rel: 'stylesheet', href: appCss }],
+  }),
+  component: RootDocument,
+})
+
+function RootDocument() {
+  return (
+    <html lang="en" className="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <HeadContent />
+      </head>
+      <body className="flex min-h-screen flex-col bg-background text-foreground antialiased">
+        <SiteHeader />
+        <main className="flex-1">
+          <Outlet />
+        </main>
+        <SiteFooter />
+        <Scripts />
+      </body>
+    </html>
+  )
+}
