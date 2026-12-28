@@ -24,6 +24,12 @@ const themeInitScript = `
 })();
 `
 
+const gtmInitScript = `
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+`
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -44,6 +50,11 @@ function RootDocument() {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-K459WJMG"
+        />
+        <script dangerouslySetInnerHTML={{ __html: gtmInitScript }} />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <HeadContent />
       </head>
