@@ -143,10 +143,62 @@ export function getNewsPrerenderSlugs(newsDir: string): string[] {
     })
 }
 
-export function dxexContentPlugin(options: { rootDir: string }): Plugin {
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;')
+}
+
+function buildSitemapXml(
+  siteUrl: string,
+  posts: Array<{ slug: string; date: string }>,
+): string {
+  const origin = siteUrl.replace(/\/+$/, '')
+  const latestPostDate = posts[0]?.date
+  const staticRoutes: Array<{ path: string; lastmod?: string }> = [
+    { path: '/', lastmod: latestPostDate },
+    { path: '/download/' },
+    { path: '/news/', lastmod: latestPostDate },
+    { path: '/games/' },
+  ]
+
+  const entries = [
+    ...staticRoutes.map((route) => ({
+      loc: `${origin}${route.path}`,
+      lastmod: route.lastmod,
+    })),
+    ...posts.map((post) => ({
+      loc: `${origin}/news/${post.slug}/`,
+      lastmod: post.date,
+    })),
+  ]
+
+  const urls = entries
+    .map((entry) => {
+      const lastmodTag = entry.lastmod
+        ? `\n    <lastmod>${escapeXml(entry.lastmod)}</lastmod>`
+        : ''
+      return `  <url>\n    <loc>${escapeXml(entry.loc)}</loc>${lastmodTag}\n  </url>`
+    })
+    .join('\n')
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
+}
+
+export function dxexContentPlugin(options: {
+  rootDir: string
+  siteUrl?: string
+}): Plugin {
   const contentDir = path.resolve(options.rootDir, 'content')
   const newsDir = path.join(contentDir, 'news')
   const gamesFile = path.join(contentDir, 'games.md')
+  const siteUrl = (options.siteUrl || process.env.VITE_SITE_URL || 'https://dxex12.github.io').replace(
+    /\/+$/,
+    '',
+  )
 
   return {
     name: 'dxex-content-plugin',
@@ -154,6 +206,22 @@ export function dxexContentPlugin(options: { rootDir: string }): Plugin {
       if (id === VIRTUAL_NEWS_ID) return RESOLVED_NEWS_ID
       if (id === VIRTUAL_GAMES_ID) return RESOLVED_GAMES_ID
       return null
+    },
+    async generateBundle() {
+      if (this.environment?.name !== 'client') {
+        return
+      }
+      const posts = await loadNewsPosts(newsDir)
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sitemap.xml',
+        source: buildSitemapXml(siteUrl, posts),
+      })
+      this.emitFile({
+        type: 'asset',
+        fileName: 'robots.txt',
+        source: `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
+      })
     },
     async load(id) {
       if (id === RESOLVED_NEWS_ID) {
