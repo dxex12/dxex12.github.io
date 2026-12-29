@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import {
   Bug,
@@ -27,6 +27,7 @@ import {
 } from '@/components/ui/table'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { siteConfig } from '@/config/site'
+import { formatCounter, getDownloadCount, incrementDownloadCount } from '@/lib/counters'
 
 export const Route = createFileRoute('/download')({
   head: () => ({
@@ -70,6 +71,29 @@ enableLogs = False
 
 function DownloadPage() {
   const [copied, setCopied] = useState(false)
+  const [downloads, setDownloads] = useState<number | null>(null)
+
+  useEffect(() => {
+    let active = true
+    void getDownloadCount().then((count) => {
+      if (active) setDownloads(count)
+    })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const handleDownloadClick = () => {
+    void incrementDownloadCount().then((count) => {
+      if (count !== null) setDownloads(count)
+    })
+  }
+
+  const handleDownloadAuxClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.button === 1) {
+      handleDownloadClick()
+    }
+  }
 
   const handleCopyIni = async () => {
     try {
@@ -116,6 +140,8 @@ function DownloadPage() {
                 href={siteConfig.links.releases}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={handleDownloadClick}
+                onAuxClick={handleDownloadAuxClick}
               >
                 <GithubIcon className="size-4" />
                 Download from GitHub
@@ -127,12 +153,18 @@ function DownloadPage() {
                 href={siteConfig.links.solmodsDownload}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={handleDownloadClick}
+                onAuxClick={handleDownloadAuxClick}
               >
                 <Download className="size-4" />
                 Download on SolMods
                 <ExternalLink className="size-3.5" />
               </a>
             </Button>
+            <p className="flex items-center justify-center gap-1.5 pt-0.5 text-xs text-muted-foreground tabular-nums">
+              <Download className="size-3" />
+              <span>{formatCounter(downloads)} downloads</span>
+            </p>
           </div>
         </CardHeader>
         <CardContent className="flex flex-wrap items-center gap-3 pt-0">

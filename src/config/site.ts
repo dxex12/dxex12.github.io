@@ -9,6 +9,12 @@ export const siteConfig = {
   latestVersion: '0.18.0',
   latestReleaseDate: '2026-12-23',
   gamesPerPage: 50,
+  counters: {
+    baseUrl: 'https://abacus.jasoncameron.dev',
+    namespace: 'dxex12.github.io',
+    pageViewsKey: 'home-views',
+    downloadsKey: 'downloads',
+  },
   links: {
     github: 'https://github.com/dxex12/dxex',
     releases: 'https://github.com/dxex12/dxex/releases',

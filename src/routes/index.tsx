@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { newsPosts } from 'virtual:dxex-news'
 import { games } from 'virtual:dxex-games'
@@ -20,6 +21,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { siteConfig, withBasePath } from '@/config/site'
+import { formatCounter, getDownloadCount, recordHomePageView } from '@/lib/counters'
 
 export const Route = createFileRoute('/')({
   head: () => ({
@@ -87,6 +89,21 @@ const roadmapGroups = [
 
 function HomePage() {
   const latestPosts = newsPosts.slice(0, 3)
+  const [pageViews, setPageViews] = useState<number | null>(null)
+  const [downloads, setDownloads] = useState<number | null>(null)
+
+  useEffect(() => {
+    let active = true
+    void recordHomePageView().then((count) => {
+      if (active) setPageViews(count)
+    })
+    void getDownloadCount().then((count) => {
+      if (active) setDownloads(count)
+    })
+    return () => {
+      active = false
+    }
+  }, [])
 
   return (
     <div className="flex flex-col">
@@ -164,31 +181,45 @@ function HomePage() {
 
       {/* Snapshot Stats */}
       <section className="border-b border-border/80 bg-card/40">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-border/70 sm:grid-cols-4 sm:divide-y-0">
-          <div className="px-6 py-5">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-border/70 lg:grid-cols-5 xl:border-x xl:border-border/70">
+          <div className="col-span-2 bg-card px-4 py-5 sm:px-5 lg:col-span-1 lg:px-4 xl:px-6">
             <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
               Source APIs
             </p>
-            <p className="mt-1 font-mono text-xl font-bold text-foreground">D3D9 / 10 / 11</p>
+            <p className="mt-1 font-mono text-lg font-bold whitespace-nowrap text-foreground xl:text-xl">
+              D3D9 / 10 / 11
+            </p>
           </div>
-          <div className="px-6 py-5">
+          <div className="bg-card px-4 py-5 sm:px-5 lg:px-4 xl:px-6">
             <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
               Target Runtime
             </p>
-            <p className="mt-1 font-mono text-xl font-bold text-primary">Native D3D12</p>
+            <p className="mt-1 font-mono text-lg font-bold whitespace-nowrap text-primary xl:text-xl">
+              Native D3D12
+            </p>
           </div>
-          <div className="px-6 py-5">
+          <div className="bg-card px-4 py-5 sm:px-5 lg:px-4 xl:px-6">
             <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
               Tracked Games
             </p>
-            <p className="mt-1 font-mono text-xl font-bold text-foreground">{games.length}</p>
-          </div>
-          <div className="px-6 py-5">
-            <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-              Platform
+            <p className="mt-1 font-mono text-lg font-bold whitespace-nowrap text-foreground xl:text-xl">
+              {games.length}
             </p>
-            <p className="mt-1 font-mono text-xl font-bold text-foreground">
-              Windows 10 / 11
+          </div>
+          <div className="bg-card px-4 py-5 sm:px-5 lg:px-4 xl:px-6">
+            <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
+              Page Views
+            </p>
+            <p className="mt-1 font-mono text-lg font-bold whitespace-nowrap tabular-nums text-foreground xl:text-xl">
+              {formatCounter(pageViews)}
+            </p>
+          </div>
+          <div className="bg-card px-4 py-5 sm:px-5 lg:px-4 xl:px-6">
+            <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
+              Downloads
+            </p>
+            <p className="mt-1 font-mono text-lg font-bold whitespace-nowrap tabular-nums text-foreground xl:text-xl">
+              {formatCounter(downloads)}
             </p>
           </div>
         </div>

@@ -6,7 +6,7 @@ import {
 } from '@tanstack/react-router'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
-import { siteConfig } from '@/config/site'
+import { siteConfig, withBasePath } from '@/config/site'
 import appCss from '@/styles/app.css?url'
 
 const themeInitScript = `
@@ -41,7 +41,11 @@ export const Route = createRootRoute({
       { property: 'og:description', content: siteConfig.description },
       { property: 'og:type', content: 'website' },
     ],
-    links: [{ rel: 'stylesheet', href: appCss }],
+    links: [
+      { rel: 'icon', href: withBasePath('/favicon.ico'), sizes: 'any' },
+      { rel: 'icon', type: 'image/svg+xml', href: withBasePath('/favicon.svg') },
+      { rel: 'stylesheet', href: appCss },
+    ],
   }),
   component: RootDocument,
 })
