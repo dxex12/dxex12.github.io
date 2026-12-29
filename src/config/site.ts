@@ -26,6 +26,7 @@ export const siteConfig = {
     patreon: 'https://www.patreon.com/cw/RohitDev',
     discord: 'https://discord.gg/TyyDD3C7wQ',
     linktree: 'https://linktr.ee/rohitdev1',
+    nexusDownload: 'https://www.nexusmods.com/site/mods/3132',
     solmods: 'https://solmods.com/',
     solmodsDownload:
       'https://solmods.com/modding-tools/5-dxex-common-d3d12-graphic-api-translation',
