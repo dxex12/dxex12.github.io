@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { siteConfig, withBasePath } from '@/config/site'
+import { absoluteUrl, buildBreadcrumbSchema, buildSeoHead } from '@/lib/seo'
 import { formatDate } from '@/lib/utils'
 
 export const Route = createFileRoute('/news/$slug')({
@@ -19,17 +20,63 @@ export const Route = createFileRoute('/news/$slug')({
       olderPost: index < newsPosts.length - 1 ? newsPosts[index + 1] : null,
     }
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.post.title} — ${siteConfig.name}` },
-          { name: 'description', content: loaderData.post.summary },
-          { property: 'og:title', content: loaderData.post.title },
-          { property: 'og:description', content: loaderData.post.summary },
-          { property: 'og:type', content: 'article' },
-        ]
-      : [{ title: `News — ${siteConfig.fullName}` }],
-  }),
+  head: ({ loaderData }) => {
+    if (!loaderData) {
+      return buildSeoHead({
+        title: `News — ${siteConfig.fullName}`,
+        description:
+          'Latest DXEX announcements, release highlights, and compatibility updates.',
+        path: '/news/',
+      })
+    }
+
+    const { post } = loaderData
+    const postPath = `/news/${post.slug}/`
+    const coverImage = post.coverImage || siteConfig.ogImagePath
+
+    return buildSeoHead({
+      title: `${post.title} — ${siteConfig.name}`,
+      description: post.summary,
+      path: postPath,
+      type: 'article',
+      image: coverImage,
+      imageAlt: post.title,
+      publishedTime: post.date,
+      author: post.author,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'TechArticle',
+          headline: post.title,
+          description: post.summary,
+          datePublished: post.date,
+          author: {
+            '@type': 'Person',
+            name: post.author,
+          },
+          publisher: {
+            '@type': 'Organization',
+            name: siteConfig.name,
+            url: `${siteConfig.siteUrl}/`,
+            logo: {
+              '@type': 'ImageObject',
+              url: absoluteUrl('/images/dxex-github-avatar.png'),
+            },
+          },
+          image: absoluteUrl(coverImage),
+          mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': absoluteUrl(postPath),
+          },
+        },
+        buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'News', path: '/news/' },
+          { name: post.title, path: postPath },
+        ]),
+      ],
+    })
+  },
   component: NewsArticlePage,
 })
 
@@ -77,7 +124,7 @@ function NewsArticlePage() {
       </header>
 
       {post.coverImage ? (
-        <div className="mt-8 overflow-hidden rounded-2xl border bg-slate-950 shadow-lg">
+        <div className="mt-8 overflow-hidden rounded-2xl border bg-[#0c0d0e] shadow-lg">
           <img
             src={withBasePath(post.coverImage)}
             alt={post.title}

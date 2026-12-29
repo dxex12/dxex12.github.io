@@ -8,17 +8,20 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { siteConfig } from '@/config/site'
+import { buildBreadcrumbSchema, buildSeoHead } from '@/lib/seo'
 
 export const Route = createFileRoute('/news/')({
-  head: () => ({
-    meta: [
-      { title: `News & Changelogs — ${siteConfig.fullName}` },
-      {
-        name: 'description',
-        content: 'Latest DXEX announcements, release highlights, and compatibility updates.',
-      },
-    ],
-  }),
+  head: () =>
+    buildSeoHead({
+      title: `News & Changelogs — ${siteConfig.fullName}`,
+      description:
+        'Latest DXEX announcements, release highlights, and compatibility updates.',
+      path: '/news/',
+      jsonLd: buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'News', path: '/news/' },
+      ]),
+    }),
   component: NewsIndexPage,
 })
 

@@ -22,14 +22,47 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { siteConfig, withBasePath } from '@/config/site'
 import { formatCounter, getDownloadCount, recordHomePageView } from '@/lib/counters'
+import { absoluteUrl, buildSeoHead } from '@/lib/seo'
 
 export const Route = createFileRoute('/')({
-  head: () => ({
-    meta: [
-      { title: `${siteConfig.fullName} — D3D9, D3D10 & D3D11 to Direct3D 12` },
-      { name: 'description', content: siteConfig.description },
-    ],
-  }),
+  head: () =>
+    buildSeoHead({
+      title: `${siteConfig.fullName} — D3D9, D3D10 & D3D11 to Direct3D 12`,
+      description: siteConfig.description,
+      path: '/',
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: siteConfig.fullName,
+          url: `${siteConfig.siteUrl}/`,
+          description: siteConfig.description,
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'SoftwareApplication',
+          name: siteConfig.fullName,
+          alternateName: siteConfig.name,
+          applicationCategory: 'UtilitiesApplication',
+          operatingSystem: 'Windows 10, Windows 11',
+          softwareVersion: siteConfig.latestVersion,
+          url: `${siteConfig.siteUrl}/`,
+          downloadUrl: `${siteConfig.siteUrl}/download/`,
+          image: absoluteUrl(siteConfig.ogImagePath),
+          description: siteConfig.description,
+          author: {
+            '@type': 'Person',
+            name: siteConfig.author,
+          },
+          sameAs: [
+            siteConfig.links.github,
+            siteConfig.links.discord,
+            siteConfig.links.patreon,
+            siteConfig.links.kofi,
+          ],
+        },
+      ],
+    }),
   component: HomePage,
 })
 
@@ -172,6 +205,10 @@ function HomePage() {
               <img
                 src={withBasePath(siteConfig.heroBannerPath)}
                 alt="DX9, DX10 and DX11 translated directly to DX12"
+                width={1671}
+                height={941}
+                fetchPriority="high"
+                decoding="sync"
                 className="w-full h-auto object-cover"
               />
             </div>

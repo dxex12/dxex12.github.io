@@ -28,18 +28,20 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { siteConfig } from '@/config/site'
 import { formatCounter, getDownloadCount, incrementDownloadCount } from '@/lib/counters'
+import { buildBreadcrumbSchema, buildSeoHead } from '@/lib/seo'
 
 export const Route = createFileRoute('/download')({
-  head: () => ({
-    meta: [
-      { title: `Download — ${siteConfig.fullName}` },
-      {
-        name: 'description',
-        content:
-          'Download the latest DXEX binaries from SolMods, follow installation steps, view setup remarks for ReShade, ENB, and HDR, and review dxex.ini configuration options.',
-      },
-    ],
-  }),
+  head: () =>
+    buildSeoHead({
+      title: `Download — ${siteConfig.fullName}`,
+      description:
+        'Download the latest DXEX binaries from GitHub Releases or SolMods, follow installation steps, view setup remarks for ReShade, ENB, and HDR, and review dxex.ini configuration options.',
+      path: '/download/',
+      jsonLd: buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Download', path: '/download/' },
+      ]),
+    }),
   component: DownloadPage,
 })
 

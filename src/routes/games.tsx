@@ -26,6 +26,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { siteConfig } from '@/config/site'
+import { buildBreadcrumbSchema, buildSeoHead } from '@/lib/seo'
 import type { GameApi, GameEntry, PaginationResult } from '@/types/content'
 
 type ApiFilter = 'all' | 'D3D9' | 'D3D10' | 'D3D11'
@@ -79,15 +80,16 @@ export const Route = createFileRoute('/games')({
       ...(page ? { page } : {}),
     }
   },
-  head: () => ({
-    meta: [
-      { title: `Tested Games — ${siteConfig.fullName}` },
-      {
-        name: 'description',
-        content: `Search and browse all ${games.length} games tracked for DXEX (Direct3D 9, 10, and 11 to Direct3D 12).`,
-      },
-    ],
-  }),
+  head: () =>
+    buildSeoHead({
+      title: `Tested Games — ${siteConfig.fullName}`,
+      description: `Search and browse all ${games.length} games tracked for DXEX (Direct3D 9, 10, and 11 to Direct3D 12).`,
+      path: '/games/',
+      jsonLd: buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Tested Games', path: '/games/' },
+      ]),
+    }),
   component: TestedGamesPage,
 })
 

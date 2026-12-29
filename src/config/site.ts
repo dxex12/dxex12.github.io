@@ -31,7 +31,9 @@ export const siteConfig = {
       'https://solmods.com/modding-tools/5-dxex-common-d3d12-graphic-api-translation',
     zuvLang: 'https://zuv-lang.github.io/',
   },
+  siteUrl: 'https://dxex12.github.io',
   heroBannerPath: '/images/dx9-dx10-dx11-to-dx12.png',
+  ogImagePath: '/images/dxex-og.jpg',
 } as const
 
 export function withBasePath(assetPath: string): string {
