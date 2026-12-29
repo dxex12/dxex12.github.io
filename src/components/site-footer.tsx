@@ -118,8 +118,7 @@ export function SiteFooter() {
 
         <div className="flex flex-col gap-3 text-xs leading-relaxed text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {siteConfig.author}. DXEX is proprietary / closed-source
-            software.
+            © {new Date().getFullYear()} {siteConfig.author}. DXEX is closed-source software.
           </p>
           <p className="max-w-xl sm:text-right">
             Not affiliated with or endorsed by Microsoft Corporation. DirectX, Direct3D,

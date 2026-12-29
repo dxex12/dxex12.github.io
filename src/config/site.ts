@@ -5,7 +5,7 @@ export const siteConfig = {
   description:
     'DXEX (DirectX Extended) is a high-performance graphics translation layer suite translating legacy and modern DirectX APIs (D3D9, D3D10, D3D11) directly to native Direct3D 12 on Windows.',
   author: 'Rohit Kumar',
-  licenseLabel: 'Proprietary / Closed Source',
+  licenseLabel: 'Closed Source',
   latestVersion: '0.18.0',
   latestReleaseDate: '2026-12-23',
   gamesPerPage: 50,
