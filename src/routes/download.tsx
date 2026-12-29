@@ -107,11 +107,22 @@ function DownloadPage() {
             <CardTitle className="text-2xl">Latest DXEX Release</CardTitle>
             <CardDescription className="max-w-2xl">
               Get the newest compiled release archive for D3D9, D3D10, and D3D11 translation
-              directly to native Direct3D 12 from SolMods.
+              directly to native Direct3D 12 from GitHub or SolMods.
             </CardDescription>
           </div>
-          <div className="mt-4 flex flex-wrap gap-2 sm:mt-0 sm:shrink-0">
+          <div className="mt-4 flex flex-col gap-2 sm:mt-0 sm:shrink-0">
             <Button asChild size="lg">
+              <a
+                href={siteConfig.links.releases}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <GithubIcon className="size-4" />
+                Download from GitHub
+                <ExternalLink className="size-3.5" />
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="outline">
               <a
                 href={siteConfig.links.solmodsDownload}
                 target="_blank"
