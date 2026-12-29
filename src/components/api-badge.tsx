@@ -3,10 +3,10 @@ import type { GameApi } from '@/types/content'
 import { cn } from '@/lib/utils'
 
 const apiStyleMap: Record<GameApi, string> = {
-  D3D9: 'border-sky-500/35 bg-sky-500/12 text-sky-700 dark:text-sky-300',
-  D3D10: 'border-cyan-500/35 bg-cyan-500/12 text-cyan-700 dark:text-cyan-300',
-  D3D11: 'border-blue-500/35 bg-blue-500/12 text-blue-700 dark:text-blue-300',
-  DXGI: 'border-indigo-500/35 bg-indigo-500/12 text-indigo-700 dark:text-indigo-300',
+  D3D9: 'border-[#e0a84e]/40 bg-[#e0a84e]/12 text-[#8a540c] dark:text-[#f3cf7a]',
+  D3D10: 'border-amber-600/35 bg-amber-600/12 text-amber-800 dark:text-amber-300',
+  D3D11: 'border-[#c98b2c]/40 bg-[#c98b2c]/12 text-[#7a4b0b] dark:text-[#e0a84e]',
+  DXGI: 'border-stone-500/35 bg-stone-500/12 text-stone-700 dark:text-[#c3bdb0]',
   Other: 'border-border bg-secondary text-secondary-foreground',
 }
 

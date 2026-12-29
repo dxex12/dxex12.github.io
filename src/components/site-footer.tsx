@@ -99,6 +99,17 @@ export function SiteFooter() {
                   <ExternalLink className="size-3 opacity-60" />
                 </a>
               </li>
+              <li>
+                <a
+                  href={siteConfig.links.zuvLang}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+                >
+                  <span>zuv-lang.github.io</span>
+                  <ExternalLink className="size-3 opacity-60" />
+                </a>
+              </li>
             </ul>
           </div>
         </div>

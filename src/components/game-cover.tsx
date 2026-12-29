@@ -39,9 +39,9 @@ export function GameCover({
       )}
     >
       {failed || !src ? (
-        <div className="flex size-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-slate-900 via-slate-800 to-sky-950 p-4 text-center">
-          <DxexMark className="size-8 text-sky-400" />
-          <span className="line-clamp-2 text-xs font-medium text-slate-200">{name}</span>
+        <div className="flex size-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#141517] via-[#1c1a16] to-[#2a2215] p-4 text-center">
+          <DxexMark className="size-8 text-[#e0a84e]" />
+          <span className="line-clamp-2 text-xs font-medium text-[#ece8df]">{name}</span>
         </div>
       ) : (
         <img

@@ -15,7 +15,7 @@ export function NewsCard({ post }: { post: NewsPost }) {
     >
       <Card className="h-full gap-4 overflow-hidden pt-0 transition-all hover:border-primary/50 hover:shadow-md">
         {post.coverImage ? (
-          <div className="aspect-[16/10] w-full overflow-hidden border-b bg-[#060913]">
+          <div className="aspect-[16/10] w-full overflow-hidden border-b bg-[#0c0d0e]">
             <img
               src={withBasePath(post.coverImage)}
               alt={post.title}
@@ -24,7 +24,7 @@ export function NewsCard({ post }: { post: NewsPost }) {
             />
           </div>
         ) : (
-          <div className="h-1.5 w-full bg-gradient-to-r from-sky-500 via-cyan-400 to-blue-600" />
+          <div className="h-1.5 w-full bg-gradient-to-r from-[#c98b2c] via-[#e0a84e] to-[#f3cf7a]" />
         )}
 
         <CardHeader className={post.coverImage ? 'pt-1' : 'pt-2'}>

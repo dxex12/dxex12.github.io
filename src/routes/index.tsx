@@ -122,7 +122,7 @@ function HomePage() {
 
             <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
               DirectX Extended.
-              <span className="mt-1 block bg-gradient-to-r from-sky-400 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
+              <span className="mt-1 block bg-gradient-to-r from-[#8a540c] via-[#b87920] to-[#6e4209] bg-clip-text text-transparent dark:from-[#f3cf7a] dark:via-[#e0a84e] dark:to-[#c98b2c]">
                 Classic APIs on Native D3D12.
               </span>
             </h1>
@@ -168,7 +168,7 @@ function HomePage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-sky-500/25 bg-[#090b0f] shadow-2xl shadow-sky-500/10">
+            <div className="overflow-hidden rounded-2xl border border-[#e0a84e]/25 bg-[#0c0d0e] shadow-2xl shadow-[#e0a84e]/10">
               <img
                 src={withBasePath(siteConfig.heroBannerPath)}
                 alt="DX9, DX10 and DX11 translated directly to DX12"
@@ -262,7 +262,7 @@ function HomePage() {
                 ].map((layer) => (
                   <div
                     key={layer.title}
-                    className="rounded-xl border border-sky-500/30 bg-sky-500/5 p-4 text-center"
+                    className="rounded-xl border border-[#e0a84e]/30 bg-[#e0a84e]/5 p-4 text-center"
                   >
                     <p className="font-mono text-sm font-bold text-primary">{layer.title}</p>
                     <p className="mt-1 text-xs text-muted-foreground">{layer.desc}</p>
@@ -272,7 +272,7 @@ function HomePage() {
 
               <ArrowDown className="size-5 text-primary" />
 
-              <div className="w-full max-w-3xl rounded-xl border border-primary/40 bg-gradient-to-r from-sky-500/10 via-cyan-500/10 to-blue-500/10 p-5 text-center">
+              <div className="w-full max-w-3xl rounded-xl border border-primary/40 bg-gradient-to-r from-[#e0a84e]/12 via-[#c98b2c]/8 to-[#e0a84e]/12 p-5 text-center">
                 <p className="font-mono text-sm font-bold tracking-tight text-foreground">
                   DXEX Direct3D 12 Core Engine
                 </p>

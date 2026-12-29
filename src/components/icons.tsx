@@ -10,7 +10,7 @@ export function DxexMark({ className, ...props }: SVGProps<SVGSVGElement>) {
       aria-hidden="true"
       {...props}
     >
-      <rect width="32" height="32" rx="8" fill="#0B1220" />
+      <rect width="32" height="32" rx="8" fill="#141517" />
       <rect
         x="1"
         y="1"
@@ -23,13 +23,13 @@ export function DxexMark({ className, ...props }: SVGProps<SVGSVGElement>) {
       />
       <path
         d="M6.5 9.5H12.5C15.8137 9.5 18.5 12.1863 18.5 15.5V16.5C18.5 19.8137 15.8137 22.5 12.5 22.5H6.5V9.5Z"
-        stroke="#F8FAFC"
+        stroke="#ECE8DF"
         strokeWidth="2.2"
         strokeLinejoin="round"
       />
       <path
         d="M15.5 16H24.5M24.5 16L20.5 11.75M24.5 16L20.5 20.25"
-        stroke="#38BDF8"
+        stroke="#E0A84E"
         strokeWidth="2.4"
         strokeLinecap="round"
         strokeLinejoin="round"

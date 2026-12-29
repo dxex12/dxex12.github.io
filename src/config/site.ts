@@ -29,6 +29,7 @@ export const siteConfig = {
     solmods: 'https://solmods.com/',
     solmodsDownload:
       'https://solmods.com/modding-tools/5-dxex-common-d3d12-graphic-api-translation',
+    zuvLang: 'https://zuv-lang.github.io/',
   },
   heroBannerPath: '/images/dx9-dx10-dx11-to-dx12.png',
 } as const

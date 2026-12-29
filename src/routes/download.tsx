@@ -120,7 +120,7 @@ function DownloadPage() {
       </div>
 
       {/* Latest release hero card */}
-      <Card className="mt-8 border-primary/35 bg-gradient-to-br from-sky-500/10 via-card to-card">
+      <Card className="mt-8 border-primary/35 bg-gradient-to-br from-[#e0a84e]/10 via-card to-card">
         <CardHeader className="sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
@@ -193,7 +193,7 @@ function DownloadPage() {
       </Card>
 
       {/* Support Development */}
-      <Card className="mt-8 border-primary/30 bg-gradient-to-br from-sky-500/10 via-card to-card">
+      <Card className="mt-8 border-primary/30 bg-gradient-to-br from-[#e0a84e]/10 via-card to-card">
         <CardHeader>
           <Badge variant="outline" className="w-fit border-primary/40 text-primary">
             Support Development
@@ -518,7 +518,7 @@ function DownloadPage() {
                 </Button>
               </CardHeader>
               <CardContent>
-                <pre className="overflow-x-auto rounded-lg border bg-[#090b0f] p-4 font-mono text-xs leading-relaxed text-slate-200">
+                <pre className="overflow-x-auto rounded-lg border bg-[#0c0d0e] p-4 font-mono text-xs leading-relaxed text-[#ece8df]">
                   <code>{dxexIniSnippet}</code>
                 </pre>
               </CardContent>
