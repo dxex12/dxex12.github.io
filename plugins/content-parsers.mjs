@@ -178,6 +178,7 @@ export function parseGamesMarkdown(markdown) {
   const apiIdx = colIndex(['api', 'apis', 'directx'])
   const archIdx = colIndex(['arch', 'architecture', 'bitness'])
   const notesIdx = colIndex(['notes', 'note', 'remarks'])
+  const addedIdx = colIndex(['added', 'date', 'date added', 'added date'])
 
   if (nameIdx === -1) {
     throw new Error('content/games.md table must include a "Game" or "Name" column.')
@@ -213,6 +214,8 @@ export function parseGamesMarkdown(markdown) {
     const arch = extractArch(archIdx >= 0 ? cells[archIdx] : '', apiLabelRaw)
     const rawNotes = notesIdx >= 0 ? stripInlineMarkdown(cells[notesIdx] ?? '') : ''
     const notes = rawNotes && rawNotes !== '-' && rawNotes !== '—' ? rawNotes : undefined
+    const rawAdded = addedIdx >= 0 ? stripInlineMarkdown(cells[addedIdx] ?? '') : ''
+    const added = rawAdded && rawAdded !== '-' && rawAdded !== '—' ? rawAdded : undefined
 
     entries.push({
       id: `${slugify(name)}${steamAppId ? `-${steamAppId}` : ''}`,
@@ -224,12 +227,20 @@ export function parseGamesMarkdown(markdown) {
       apiLabel,
       ...(arch ? { arch } : {}),
       ...(notes ? { notes } : {}),
+      ...(added ? { added } : {}),
     })
   }
 
-  return entries.sort((a, b) =>
-    a.name.localeCompare(b.name, 'en', { sensitivity: 'base', numeric: true }),
-  )
+  return entries.sort((a, b) => {
+    const aAdded = a.added ?? ''
+    const bAdded = b.added ?? ''
+    if (aAdded !== bAdded) {
+      if (!aAdded) return 1
+      if (!bAdded) return -1
+      return bAdded.localeCompare(aAdded)
+    }
+    return a.name.localeCompare(b.name, 'en', { sensitivity: 'base', numeric: true })
+  })
 }
 
 export function paginateItems(items, requestedPage, pageSize = 50) {

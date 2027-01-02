@@ -30,7 +30,7 @@ import { buildBreadcrumbSchema, buildSeoHead } from '@/lib/seo'
 import type { GameApi, GameEntry, PaginationResult } from '@/types/content'
 
 type ApiFilter = 'all' | 'D3D9' | 'D3D10' | 'D3D11'
-type SortOption = 'az' | 'za' | 'api'
+type SortOption = 'newest' | 'oldest' | 'az' | 'za' | 'api'
 
 interface GamesSearch {
   q?: string
@@ -40,7 +40,7 @@ interface GamesSearch {
 }
 
 const VALID_APIS: ApiFilter[] = ['all', 'D3D9', 'D3D10', 'D3D11']
-const VALID_SORTS: SortOption[] = ['az', 'za', 'api']
+const VALID_SORTS: SortOption[] = ['newest', 'oldest', 'az', 'za', 'api']
 
 function buildPageNumbers(currentPage: number, totalPages: number): Array<number | 'ellipsis'> {
   if (totalPages <= 7) {
@@ -66,7 +66,7 @@ export const Route = createFileRoute('/games')({
     const q = typeof search.q === 'string' && search.q.trim() ? search.q : undefined
     const rawApi = typeof search.api === 'string' ? search.api : 'all'
     const api = VALID_APIS.includes(rawApi as ApiFilter) ? (rawApi as ApiFilter) : undefined
-    const rawSort = typeof search.sort === 'string' ? search.sort : 'az'
+    const rawSort = typeof search.sort === 'string' ? search.sort : 'newest'
     const sort = VALID_SORTS.includes(rawSort as SortOption)
       ? (rawSort as SortOption)
       : undefined
@@ -76,7 +76,7 @@ export const Route = createFileRoute('/games')({
     return {
       ...(q ? { q } : {}),
       ...(api && api !== 'all' ? { api } : {}),
-      ...(sort && sort !== 'az' ? { sort } : {}),
+      ...(sort && sort !== 'newest' ? { sort } : {}),
       ...(page ? { page } : {}),
     }
   },
@@ -99,7 +99,7 @@ function TestedGamesPage() {
 
   const query = search.q ?? ''
   const apiFilter: ApiFilter = search.api ?? 'all'
-  const sortBy: SortOption = search.sort ?? 'az'
+  const sortBy: SortOption = search.sort ?? 'newest'
   const requestedPage = search.page ?? 1
 
   const updateSearch = (patch: Partial<GamesSearch>, resetPage = true) => {
@@ -114,7 +114,7 @@ function TestedGamesPage() {
         return {
           ...(nextQ && nextQ.trim() ? { q: nextQ } : {}),
           ...(nextApi && nextApi !== 'all' ? { api: nextApi } : {}),
-          ...(nextSort && nextSort !== 'az' ? { sort: nextSort } : {}),
+          ...(nextSort && nextSort !== 'newest' ? { sort: nextSort } : {}),
           ...(nextPage > 1 ? { page: nextPage } : {}),
         }
       },
@@ -159,7 +159,20 @@ function TestedGamesPage() {
     })
 
     const sorted = [...list]
-    if (sortBy === 'za') {
+    if (sortBy === 'newest' || sortBy === 'oldest') {
+      sorted.sort((a, b) => {
+        const aAdded = a.added ?? ''
+        const bAdded = b.added ?? ''
+        if (aAdded !== bAdded) {
+          if (!aAdded) return 1
+          if (!bAdded) return -1
+          return sortBy === 'newest'
+            ? bAdded.localeCompare(aAdded)
+            : aAdded.localeCompare(bAdded)
+        }
+        return a.name.localeCompare(b.name, 'en', { sensitivity: 'base', numeric: true })
+      })
+    } else if (sortBy === 'za') {
       sorted.sort((a, b) =>
         b.name.localeCompare(a.name, 'en', { sensitivity: 'base', numeric: true }),
       )
@@ -188,7 +201,7 @@ function TestedGamesPage() {
     [pagination.currentPage, pagination.totalPages],
   )
 
-  const hasActiveFilters = Boolean(query.trim()) || apiFilter !== 'all' || sortBy !== 'az'
+  const hasActiveFilters = Boolean(query.trim()) || apiFilter !== 'all' || sortBy !== 'newest'
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -284,6 +297,8 @@ function TestedGamesPage() {
               <SelectValue placeholder="Sort order" />
             </SelectTrigger>
             <SelectContent>
+              <SelectItem value="newest">Newest → Oldest</SelectItem>
+              <SelectItem value="oldest">Oldest → Newest</SelectItem>
               <SelectItem value="az">Name: A → Z</SelectItem>
               <SelectItem value="za">Name: Z → A</SelectItem>
               <SelectItem value="api">API Group</SelectItem>
@@ -324,7 +339,7 @@ function TestedGamesPage() {
             type="button"
             variant="ghost"
             size="sm"
-            onClick={() => updateSearch({ q: '', api: 'all', sort: 'az' })}
+            onClick={() => updateSearch({ q: '', api: 'all', sort: 'newest' })}
           >
             Reset filters
           </Button>
@@ -345,7 +360,7 @@ function TestedGamesPage() {
               variant="outline"
               size="sm"
               className="mt-4"
-              onClick={() => updateSearch({ q: '', api: 'all', sort: 'az' })}
+              onClick={() => updateSearch({ q: '', api: 'all', sort: 'newest' })}
             >
               Reset filters
             </Button>
@@ -356,37 +371,38 @@ function TestedGamesPage() {
           {pagination.pageItems.map((game) => (
             <Card
               key={game.id}
-              className="group h-full gap-0 overflow-hidden p-0 transition-all hover:border-primary/40 hover:shadow-sm"
+              className="group flex flex-row items-stretch gap-0 overflow-hidden p-0 transition-all hover:border-primary/40 hover:shadow-sm"
             >
               <GameCover
                 name={game.name}
                 imageUrl={game.imageUrl}
                 fallbackImageUrl={game.fallbackImageUrl}
+                className="w-28 shrink-0 sm:w-32"
               />
 
-              <div className="flex flex-1 flex-col gap-3 p-4">
-                <h2 className="text-base font-semibold leading-snug tracking-tight">
+              <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 px-3 py-2">
+                <h2 className="truncate text-sm font-semibold leading-tight tracking-tight">
                   {game.name}
                 </h2>
 
-                <div className="mt-auto flex flex-wrap items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   {game.apis.map((api) => (
                     <ApiBadge key={api} api={api} />
                   ))}
                   {game.arch ? (
-                    <Badge variant="secondary" className="font-mono text-[11px]">
+                    <Badge variant="secondary" className="font-mono text-[10px] px-1.5 py-0">
                       {game.arch}
                     </Badge>
                   ) : null}
                   {game.steamAppId ? (
-                    <span className="ml-auto font-mono text-[11px] text-muted-foreground">
-                      AppID {game.steamAppId}
+                    <span className="ml-auto font-mono text-[10px] text-muted-foreground">
+                      {game.steamAppId}
                     </span>
                   ) : null}
                 </div>
 
                 {game.notes ? (
-                  <p className="text-xs text-muted-foreground">{game.notes}</p>
+                  <p className="truncate text-[11px] text-muted-foreground">{game.notes}</p>
                 ) : null}
               </div>
             </Card>

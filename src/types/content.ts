@@ -23,6 +23,7 @@ export interface GameEntry {
   apiLabel: string
   arch?: string
   notes?: string
+  added?: string
   steamStoreUrl?: string
 }
 

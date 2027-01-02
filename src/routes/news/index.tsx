@@ -7,8 +7,17 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import { siteConfig } from '@/config/site'
 import { buildBreadcrumbSchema, buildSeoHead } from '@/lib/seo'
+
+type SortOption = 'newest' | 'oldest'
 
 export const Route = createFileRoute('/news/')({
   head: () =>
@@ -28,6 +37,7 @@ export const Route = createFileRoute('/news/')({
 function NewsIndexPage() {
   const [query, setQuery] = useState('')
   const [selectedTag, setSelectedTag] = useState<string>('ALL')
+  const [sortBy, setSortBy] = useState<SortOption>('newest')
 
   const allTags = useMemo(() => {
     const set = new Set<string>()
@@ -41,14 +51,28 @@ function NewsIndexPage() {
 
   const filteredPosts = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase()
-    return newsPosts.filter((post) => {
+    const filtered = newsPosts.filter((post) => {
       const matchesTag = selectedTag === 'ALL' || post.tags.includes(selectedTag)
       if (!matchesTag) return false
       if (!normalizedQuery) return true
       const haystack = `${post.title} ${post.summary} ${post.tags.join(' ')} ${post.version ?? ''}`.toLowerCase()
       return haystack.includes(normalizedQuery)
     })
-  }, [query, selectedTag])
+
+    return [...filtered].sort((a, b) => {
+      const dateOrder =
+        sortBy === 'newest'
+          ? b.date.localeCompare(a.date)
+          : a.date.localeCompare(b.date)
+      if (dateOrder !== 0) return dateOrder
+      const versionOrder =
+        sortBy === 'newest'
+          ? (b.version ?? '').localeCompare(a.version ?? '', undefined, { numeric: true })
+          : (a.version ?? '').localeCompare(b.version ?? '', undefined, { numeric: true })
+      if (versionOrder !== 0) return versionOrder
+      return a.title.localeCompare(b.title)
+    })
+  }, [query, selectedTag, sortBy])
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -86,10 +110,27 @@ function NewsIndexPage() {
           ) : null}
         </div>
 
-        <p className="text-sm text-muted-foreground">
-          Showing <strong className="text-foreground">{filteredPosts.length}</strong> of{' '}
-          {newsPosts.length} {newsPosts.length === 1 ? 'post' : 'posts'}
-        </p>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end">
+          <div className="w-full sm:w-48">
+            <Select
+              value={sortBy}
+              onValueChange={(value) => setSortBy(value as SortOption)}
+            >
+              <SelectTrigger aria-label="Sort news articles">
+                <SelectValue placeholder="Sort order" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="newest">Newest → Oldest</SelectItem>
+                <SelectItem value="oldest">Oldest → Newest</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          <p className="text-sm whitespace-nowrap text-muted-foreground">
+            Showing <strong className="text-foreground">{filteredPosts.length}</strong> of{' '}
+            {newsPosts.length} {newsPosts.length === 1 ? 'post' : 'posts'}
+          </p>
+        </div>
       </div>
 
       {allTags.length > 0 ? (
@@ -132,6 +173,7 @@ function NewsIndexPage() {
               onClick={() => {
                 setQuery('')
                 setSelectedTag('ALL')
+                setSortBy('newest')
               }}
             >
               Reset filters
